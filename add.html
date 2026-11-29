@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h1>Add a listing</h1><p class="sub">Say whether you have surplus material or need it. Matches appear right after you save.</p>
+<form method="post" class="f" style="max-width:560px">
+<label>I want to</label><select name="kind"><option value="offer">Offer surplus material</option><option value="need" {{ 'selected' if f.get('kind')=='need' }}>Request material</option></select>
+<label>Company</label><input name="company" value="{{ f.get('company','') }}" required>
+<label>Material</label><input name="material" value="{{ f.get('material','') }}" required>
+<label>Category</label><select name="category">{% for c in cats %}<option {{ 'selected' if f.get('category')==c }}>{{ c }}</option>{% endfor %}</select>
+<label>Quantity (kg)</label><input name="quantity" type="number" min="1" step="any" value="{{ f.get('quantity','') }}" required>
+<label>Quality grade (A best, C lowest)</label><select name="quality"><option>A</option><option>B</option><option>C</option></select>
+<label>City</label><select name="city">{% for c in cities %}<option {{ 'selected' if f.get('city')==c }}>{{ c }}</option>{% endfor %}</select>
+<label>Description</label><textarea name="description" rows="3">{{ f.get('description','') }}</textarea>
+<p><button>Save and find matches</button></p></form>{% endblock %}

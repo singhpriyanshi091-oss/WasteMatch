@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Surplus materials exchange</h1><p class="sub">Companies list what they have or what they need. Open a listing to see its best matches.</p>
+<form class="filters"><input name="q" value="{{ q }}" placeholder="Search material or company">
+<select name="category"><option value="">All categories</option>{% for c in cats %}<option {{ 'selected' if c==cat }}>{{ c }}</option>{% endfor %}</select>
+<select name="kind"><option value="">Offers and needs</option><option value="offer" {{ 'selected' if kind=='offer' }}>Offers</option><option value="need" {{ 'selected' if kind=='need' }}>Needs</option></select>
+<button>Search</button></form>
+<div class="wrap"><table><tr><th>Type</th><th>Company</th><th>Material</th><th>Category</th><th>Qty (kg)</th><th>Grade</th><th>City</th><th></th></tr>
+{% for r in rows %}<tr><td><span class="tag {{ r.kind }}">{{ r.kind }}</span></td><td>{{ r.company }}</td><td>{{ r.material }}</td><td>{{ r.category }}</td><td>{{ '%g'|format(r.quantity) }}</td><td>{{ r.quality }}</td><td>{{ r.city }}</td><td><a href="{{ url_for('match', id=r.id) }}">Find matches</a></td></tr>
+{% else %}<tr><td colspan="8">No listings found. Try a different search, or add the first one.</td></tr>{% endfor %}</table></div>{% endblock %}

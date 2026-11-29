@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Matches for {{ me.company }}</h1>
+<p class="sub"><span class="tag {{ me.kind }}">{{ me.kind }}</span> {{ '%g'|format(me.quantity) }} kg {{ me.material }}, grade {{ me.quality }}, {{ me.city }}</p>
+{% for m in ms %}<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+<div><b>{{ m.listing.company }}</b><br>{{ '%g'|format(m.listing.quantity) }} kg {{ m.listing.material }}, grade {{ m.listing.quality }}, {{ m.listing.city }} ({{ m.parts.km }} km)</div>
+<div class="score">{{ m.score }}%</div></div>
+<div class="parts">{% for k in ['Category','Text similarity','Quantity fit','Quality','Proximity'] %}<div>{{ k }}<div class="bar"><i style="width:{{ (m.parts[k]*100)|round }}%"></i></div></div>{% endfor %}</div></div>
+{% else %}<p>No compatible listings yet. Check back after more companies join.</p>{% endfor %}
+<a class="btn" href="{{ url_for('index') }}">Back to listings</a>{% endblock %}

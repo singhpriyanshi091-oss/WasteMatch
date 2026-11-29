@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WasteMatch</title>
+<style>
+:root{--bg:#E9ECE8;--ink:#1C2321;--green:#14403A;--ochre:#B8801F;--line:#B9C2BC;--card:#F6F7F4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:var(--green);color:#F6F7F4;padding:14px 5vw;display:flex;gap:24px;align-items:baseline;flex-wrap:wrap}
+header b{font:700 26px Georgia,serif;letter-spacing:.5px;margin-right:auto}header a{color:#F6F7F4;text-decoration:none;border-bottom:2px solid transparent}
+header a:hover,header a:focus-visible{border-color:var(--ochre)}
+main{max-width:1000px;margin:0 auto;padding:24px 5vw}h1{font:700 28px Georgia,serif;margin:0 0 4px}.sub{color:#4a5650;margin:0 0 20px}
+form.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+input,select,textarea,button{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#fff}
+button,.btn{background:var(--green);color:#fff;border:0;cursor:pointer;text-decoration:none;padding:9px 16px;border-radius:4px;display:inline-block}
+button:hover,.btn:hover{background:var(--ochre)}:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+table{width:100%;border-collapse:collapse;background:var(--card)}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{background:#dfe4de;font-weight:600}
+.wrap{overflow-x:auto}.tag{padding:2px 8px;border-radius:3px;font-size:14px;color:#fff}.offer{background:var(--green)}.need{background:var(--ochre)}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--green);padding:14px 16px;margin-bottom:12px}
+.score{font:700 32px Georgia,serif;color:var(--green)}.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ochre)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px;font-size:14px}
+label{display:block;margin:12px 0 4px;font-weight:600}.f input,.f select,.f textarea{width:100%}.msg{background:#f5dede;border-left:5px solid #a33;padding:10px;margin-bottom:12px}
+</style></head><body>
+<header><b>WasteMatch</b><a href="{{ url_for('index') }}">Listings</a><a href="{{ url_for('add') }}">Add listing</a></header>
+<main>{% for m in get_flashed_messages() %}<div class="msg" role="alert">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main></body></html>
